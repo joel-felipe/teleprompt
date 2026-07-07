@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101215">
+    <title>Teleprompt Studio</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Gravador com teleprompter">
+        <video class="camera-preview is-mirrored" id="cameraPreview" autoplay muted playsinline></video>
+
+        <div class="empty-camera" id="emptyCamera">
+          <div class="brand-mark">TS</div>
+          <h1>Teleprompt Studio</h1>
+          <button class="primary-action" id="startCameraButton" type="button">Abrir camera</button>
+        </div>
+
+        <div class="prompt-layer" id="promptLayer">
+          <div class="eye-line" aria-hidden="true"></div>
+          <div class="script-window" id="scriptWindow">
+            <div class="script-text" id="scriptText"></div>
+          </div>
+        </div>
+
+        <div class="countdown" id="countdown" aria-live="assertive"></div>
+
+        <header class="top-bar">
+          <div>
+            <span class="status-pill" id="recordStatus">Pronto</span>
+            <span class="time-pill" id="durationEstimate">0:00</span>
+          </div>
+          <button class="icon-button" id="settingsToggle" type="button" aria-label="Abrir ajustes">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </header>
+
+        <footer class="control-deck">
+          <div class="transport-row">
+            <button class="secondary-action" id="resetButton" type="button">Reiniciar</button>
+            <button class="record-action" id="recordButton" type="button">Gravar</button>
+            <button class="secondary-action" id="playButton" type="button">Ler</button>
+          </div>
+
+          <div class="quick-settings" aria-label="Ajustes rapidos">
+            <label>
+              <span>Velocidade</span>
+              <input id="speedInput" type="range" min="80" max="260" step="5" value="150">
+              <strong id="speedValue">150 ppm</strong>
+            </label>
+            <label>
+              <span>Fonte</span>
+              <input id="fontSizeInput" type="range" min="26" max="72" step="2" value="42">
+              <strong id="fontSizeValue">42 px</strong>
+            </label>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="settings-panel" id="settingsPanel" aria-label="Roteiro e ajustes">
+        <div class="panel-handle" aria-hidden="true"></div>
+        <div class="panel-header">
+          <h2>Roteiro</h2>
+          <button class="icon-button dark" id="closeSettingsButton" type="button" aria-label="Fechar ajustes">×</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Areas do app">
+          <button class="tab is-active" id="scriptTab" type="button" role="tab" aria-selected="true">Texto</button>
+          <button class="tab" id="builderTab" type="button" role="tab" aria-selected="false">Criador</button>
+          <button class="tab" id="setupTab" type="button" role="tab" aria-selected="false">Ajustes</button>
+        </div>
+
+        <section class="panel-section is-active" id="scriptPanel" role="tabpanel" aria-labelledby="scriptTab">
+          <textarea id="scriptInput" spellcheck="true"></textarea>
+          <div class="button-row">
+            <button class="secondary-action dark" id="saveScriptButton" type="button">Salvar</button>
+            <button class="secondary-action dark" id="clearScriptButton" type="button">Limpar</button>
+          </div>
+          <div class="template-grid" aria-label="Modelos de roteiro">
+            <button type="button" data-template="short">Video curto</button>
+            <button type="button" data-template="lesson">Aula rapida</button>
+            <button type="button" data-template="offer">Oferta</button>
+          </div>
+        </section>
+
+        <section class="panel-section" id="builderPanel" role="tabpanel" aria-labelledby="builderTab">
+          <label class="field">
+            <span>Tema</span>
+            <input id="topicInput" type="text" placeholder="Ex.: gestao de tempo para empreendedores">
+          </label>
+          <label class="field">
+            <span>Publico</span>
+            <input id="audienceInput" type="text" placeholder="Ex.: profissionais autonomos">
+          </label>
+          <label class="field">
+            <span>Promessa</span>
+            <input id="promiseInput" type="text" placeholder="Ex.: produzir mais sem trabalhar ate tarde">
+          </label>
+          <label class="field">
+            <span>Chamada</span>
+            <input id="ctaInput" type="text" placeholder="Ex.: me siga para o proximo passo">
+          </label>
+          <button class="primary-action full" id="buildScriptButton" type="button">Montar roteiro</button>
+        </section>
+
+        <section class="panel-section" id="setupPanel" role="tabpanel" aria-labelledby="setupTab">
+          <label class="field">
+            <span>Contagem</span>
+            <select id="countdownInput">
+              <option value="0">Sem contagem</option>
+              <option value="3" selected>3 segundos</option>
+              <option value="5">5 segundos</option>
+              <option value="10">10 segundos</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Altura do texto</span>
+            <input id="promptHeightInput" type="range" min="32" max="72" step="2" value="48">
+          </label>
+          <label class="field">
+            <span>Opacidade do fundo</span>
+            <input id="backdropInput" type="range" min="20" max="88" step="2" value="54">
+          </label>
+          <div class="toggle-row">
+            <label>
+              <input id="mirrorInput" type="checkbox" checked>
+              <span>Espelhar camera frontal</span>
+            </label>
+            <label>
+              <input id="autoResetInput" type="checkbox" checked>
+              <span>Voltar ao inicio ao gravar</span>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="secondary-action dark" id="flipCameraButton" type="button">Trocar camera</button>
+            <button class="secondary-action dark" id="downloadButton" type="button" disabled>Baixar video</button>
+          </div>
+        </section>
+      </aside>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
