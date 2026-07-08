@@ -1,0 +1,28 @@
+# Local/private files
+.env
+.env.*
+!.env.example
+.agents/
+.codex/
+
+# Keys, certificates, and credentials
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.pub
+id_rsa
+id_ed25519
+*.ppk
+
+# Local recordings and exports
+*.webm
+*.mp4
+*.mov
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.log
